@@ -8,6 +8,10 @@ import os
 
 ENTRY = "Relax, I only changed one line. In twelve files."
 
+# The gate requires 1–140 characters of UTF-8 text; assert it here so a
+# bad edit fails loudly locally instead of being refused by the grader.
+assert 1 <= len(ENTRY) <= 140, "entry must be 1-140 characters"
+
 def main() -> None:
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as f:
